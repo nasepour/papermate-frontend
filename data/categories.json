@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "یادگیری ماشین",
+    "isActive": true
+  },
+  {
+    "id": 2,
+    "name": "پردازش زبان طبیعی",
+    "isActive": true
+  },
+  {
+    "id": 3,
+    "name": "مهندسی نرم‌افزار",
+    "isActive": true
+  },
+  {
+    "id": 4,
+    "name": "امنیت و حریم خصوصی",
+    "isActive": true
+  },
+  {
+    "id": 5,
+    "name": "تعامل انسان و رایانه",
+    "isActive": true
+  },
+  {
+    "id": 6,
+    "name": "پایگاه داده",
+    "isActive": true
+  },
+  {
+    "id": 7,
+    "name": "رایانش ابری",
+    "isActive": false
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "email": "admin@papermate.test",
+    "passwordHash": "mock$Admin@1234",
+    "fullName": "مدیر سامانه",
+    "role": "ADMIN",
+    "isActive": true,
+    "createdAt": "2026-01-05T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "username": "sara",
+    "email": "sara@example.com",
+    "passwordHash": "mock$Test@1234",
+    "fullName": "سارا احمدی",
+    "role": "USER",
+    "isActive": true,
+    "createdAt": "2026-01-20T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "username": "ali",
+    "email": "ali@example.com",
+    "passwordHash": "mock$Test@1234",
+    "fullName": "علی رضایی",
+    "role": "USER",
+    "isActive": true,
+    "createdAt": "2026-02-11T09:00:00Z"
+  },
+  {
+    "id": 4,
+    "username": "maryam",
+    "email": "maryam@example.com",
+    "passwordHash": "mock$Test@1234",
+    "fullName": "مریم کریمی",
+    "role": "USER",
+    "isActive": true,
+    "createdAt": "2026-04-03T09:00:00Z"
+  },
+  {
+    "id": 5,
+    "username": "reza",
+    "email": "reza@example.com",
+    "passwordHash": "mock$Test@1234",
+    "fullName": "رضا موسوی",
+    "role": "USER",
+    "isActive": true,
+    "createdAt": "2026-06-18T09:00:00Z"
+  },
+  {
+    "id": 6,
+    "username": "neda",
+    "email": "neda@example.com",
+    "passwordHash": "mock$Test@1234",
+    "fullName": "ندا حسینی",
+    "role": "USER",
+    "isActive": false,
+    "createdAt": "2026-08-09T09:00:00Z"
+  },
+  {
+    "id": 7,
+    "username": "hamid",
+    "email": "hamid@example.com",
+    "passwordHash": "mock$Test@1234",
+    "fullName": "حمید صادقی",
+    "role": "USER",
+    "isActive": true,
+    "createdAt": "2026-10-22T09:00:00Z"
+  }
+]

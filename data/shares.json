@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "articleId": 1,
+    "recipientId": 3,
+    "permission": "COMMENT",
+    "createdAt": "2026-02-10T09:00:00Z",
+    "updatedAt": "2026-02-10T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "articleId": 1,
+    "recipientId": 4,
+    "permission": "VIEW",
+    "createdAt": "2026-02-12T09:00:00Z",
+    "updatedAt": "2026-02-12T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "articleId": 2,
+    "recipientId": 3,
+    "permission": "VIEW",
+    "createdAt": "2026-03-01T09:00:00Z",
+    "updatedAt": "2026-03-01T09:00:00Z"
+  },
+  {
+    "id": 4,
+    "articleId": 3,
+    "recipientId": 2,
+    "permission": "COMMENT",
+    "createdAt": "2026-03-10T09:00:00Z",
+    "updatedAt": "2026-03-10T09:00:00Z"
+  },
+  {
+    "id": 5,
+    "articleId": 3,
+    "recipientId": 5,
+    "permission": "VIEW",
+    "createdAt": "2026-03-15T09:00:00Z",
+    "updatedAt": "2026-03-15T09:00:00Z"
+  },
+  {
+    "id": 6,
+    "articleId": 7,
+    "recipientId": 2,
+    "permission": "COMMENT",
+    "createdAt": "2026-05-20T09:00:00Z",
+    "updatedAt": "2026-05-20T09:00:00Z"
+  },
+  {
+    "id": 7,
+    "articleId": 8,
+    "recipientId": 3,
+    "permission": "VIEW",
+    "createdAt": "2026-07-05T09:00:00Z",
+    "updatedAt": "2026-07-05T09:00:00Z"
+  },
+  {
+    "id": 8,
+    "articleId": 11,
+    "recipientId": 4,
+    "permission": "COMMENT",
+    "createdAt": "2026-06-01T09:00:00Z",
+    "updatedAt": "2026-06-01T09:00:00Z"
+  },
+  {
+    "id": 9,
+    "articleId": 10,
+    "recipientId": 2,
+    "permission": "VIEW",
+    "createdAt": "2026-09-01T09:00:00Z",
+    "updatedAt": "2026-09-01T09:00:00Z"
+  },
+  {
+    "id": 10,
+    "articleId": 12,
+    "recipientId": 5,
+    "permission": "COMMENT",
+    "createdAt": "2026-09-10T09:00:00Z",
+    "updatedAt": "2026-09-10T09:00:00Z"
+  },
+  {
+    "id": 11,
+    "articleId": 9,
+    "recipientId": 2,
+    "permission": "VIEW",
+    "createdAt": "2026-07-20T09:00:00Z",
+    "updatedAt": "2026-07-20T09:00:00Z"
+  },
+  {
+    "id": 12,
+    "articleId": 15,
+    "recipientId": 4,
+    "permission": "VIEW",
+    "createdAt": "2026-11-05T09:00:00Z",
+    "updatedAt": "2026-11-05T09:00:00Z"
+  },
+  {
+    "id": 13,
+    "articleId": 13,
+    "recipientId": 2,
+    "permission": "COMMENT",
+    "createdAt": "2026-10-05T09:00:00Z",
+    "updatedAt": "2026-10-05T09:00:00Z"
+  }
+]

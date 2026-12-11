@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "summaryId": 1,
+    "fileName": "transformer-diagram.png",
+    "storedPath": "uploads/attachments/a1b2c3.png",
+    "mimeType": "image/png",
+    "size": 245760
+  },
+  {
+    "id": 2,
+    "summaryId": 3,
+    "fileName": "bert-notes.pdf",
+    "storedPath": "uploads/attachments/d4e5f6.pdf",
+    "mimeType": "application/pdf",
+    "size": 1048576
+  }
+]

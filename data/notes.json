@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "articleId": 1,
+    "authorId": 2,
+    "content": "پرسش: چرا تقسیم بر جذر بُعد کلید در محاسبه‌ی توجه انجام می‌شود؟",
+    "createdAt": "2026-02-05T09:00:00Z",
+    "updatedAt": "2026-02-05T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "articleId": 1,
+    "authorId": 2,
+    "content": "برای جلسه‌ی هفته‌ی آینده نمودار معماری را آماده کنم.",
+    "createdAt": "2026-02-08T09:00:00Z",
+    "updatedAt": "2026-02-08T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "articleId": 3,
+    "authorId": 3,
+    "content": "مقایسه‌ی BERT با GPT را در گزارش بیاورم.",
+    "createdAt": "2026-03-06T09:00:00Z",
+    "updatedAt": "2026-03-06T09:00:00Z"
+  },
+  {
+    "id": 4,
+    "articleId": 1,
+    "authorId": 3,
+    "content": "یادداشت خصوصی من: بخش ۳.۲ را با کد پیاده‌سازی تطبیق بدهم.",
+    "createdAt": "2026-02-15T09:00:00Z",
+    "updatedAt": "2026-02-15T09:00:00Z"
+  },
+  {
+    "id": 5,
+    "articleId": 7,
+    "authorId": 4,
+    "content": "مثال‌های Mode Collapse را از بخش آزمایش‌ها جمع کنم.",
+    "createdAt": "2026-05-12T09:00:00Z",
+    "updatedAt": "2026-05-12T09:00:00Z"
+  },
+  {
+    "id": 6,
+    "articleId": 8,
+    "authorId": 5,
+    "content": "ارتباط Dropout با Ensemble را در ارائه توضیح بدهم.",
+    "createdAt": "2026-07-01T09:00:00Z",
+    "updatedAt": "2026-07-01T09:00:00Z"
+  }
+]

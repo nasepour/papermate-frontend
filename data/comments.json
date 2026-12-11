@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "articleId": 1,
+    "authorId": 3,
+    "content": "توضیح بخش توجه چندسر بسیار روشن است و مثال‌ها کمک می‌کند.",
+    "rating": 5,
+    "sectionRef": "بخش ۳.۲",
+    "isEdited": false,
+    "createdAt": "2026-02-21T09:00:00Z",
+    "updatedAt": "2026-02-21T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "articleId": 1,
+    "authorId": 2,
+    "content": "ممنون! در جلسه‌ی بعد درباره‌ی Positional Encoding بیشتر صحبت می‌کنیم.",
+    "rating": null,
+    "sectionRef": null,
+    "isEdited": false,
+    "createdAt": "2026-02-22T09:00:00Z",
+    "updatedAt": "2026-02-22T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "articleId": 1,
+    "authorId": 3,
+    "content": "اصلاح: منظور من در نظر قبلی بخش ۳.۲.۲ بود.",
+    "rating": null,
+    "sectionRef": "بخش ۳.۲.۲",
+    "isEdited": true,
+    "createdAt": "2026-02-23T09:00:00Z",
+    "updatedAt": "2026-02-23T09:00:00Z"
+  },
+  {
+    "id": 4,
+    "articleId": 3,
+    "authorId": 2,
+    "content": "مقایسه با مدل‌های یک‌طرفه خوب بود، اما جزئیات تنظیم دقیق کم است.",
+    "rating": 4,
+    "sectionRef": "صفحه‌ی ۶",
+    "isEdited": false,
+    "createdAt": "2026-03-12T09:00:00Z",
+    "updatedAt": "2026-03-12T09:00:00Z"
+  },
+  {
+    "id": 5,
+    "articleId": 3,
+    "authorId": 3,
+    "content": "حق با شماست؛ در خلاصه جزئیات بیشتری اضافه می‌کنم.",
+    "rating": null,
+    "sectionRef": null,
+    "isEdited": false,
+    "createdAt": "2026-03-13T09:00:00Z",
+    "updatedAt": "2026-03-13T09:00:00Z"
+  },
+  {
+    "id": 6,
+    "articleId": 3,
+    "authorId": 5,
+    "content": "پیش‌تر سطح نظر داشتم؛ این نظر قدیمی من است.",
+    "rating": null,
+    "sectionRef": null,
+    "isEdited": false,
+    "createdAt": "2026-03-17T09:00:00Z",
+    "updatedAt": "2026-03-17T09:00:00Z"
+  },
+  {
+    "id": 7,
+    "articleId": 7,
+    "authorId": 2,
+    "content": "ایده جذاب است ولی بخش پایداری آموزش کوتاه توضیح داده شده.",
+    "rating": 3,
+    "sectionRef": "صفحه‌ی ۷",
+    "isEdited": false,
+    "createdAt": "2026-05-25T09:00:00Z",
+    "updatedAt": "2026-05-25T09:00:00Z"
+  },
+  {
+    "id": 8,
+    "articleId": 7,
+    "authorId": 4,
+    "content": "درست است، در ادامه مثال Mode Collapse را اضافه می‌کنم.",
+    "rating": null,
+    "sectionRef": null,
+    "isEdited": false,
+    "createdAt": "2026-05-26T09:00:00Z",
+    "updatedAt": "2026-05-26T09:00:00Z"
+  },
+  {
+    "id": 9,
+    "articleId": 11,
+    "authorId": 4,
+    "content": "الگوریتم به‌صورت روشن نوشته شده و قابل پیاده‌سازی است.",
+    "rating": 5,
+    "sectionRef": null,
+    "isEdited": false,
+    "createdAt": "2026-06-05T09:00:00Z",
+    "updatedAt": "2026-06-05T09:00:00Z"
+  },
+  {
+    "id": 10,
+    "articleId": 12,
+    "authorId": 5,
+    "content": "مقایسه‌ی دو معماری با جدول، درک مطلب را راحت‌تر کرد.",
+    "rating": 4,
+    "sectionRef": "بخش ۴",
+    "isEdited": false,
+    "createdAt": "2026-09-15T09:00:00Z",
+    "updatedAt": "2026-09-15T09:00:00Z"
+  },
+  {
+    "id": 11,
+    "articleId": 13,
+    "authorId": 2,
+    "content": "پیشنهاد می‌کنم معیار ROUGE برای فارسی هم گزارش شود.",
+    "rating": null,
+    "sectionRef": "بخش روش‌شناسی",
+    "isEdited": false,
+    "createdAt": "2026-10-08T09:00:00Z",
+    "updatedAt": "2026-10-08T09:00:00Z"
+  }
+]
