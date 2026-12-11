@@ -1,4 +1,3 @@
-/* کتابخانه‌ی من: فهرست، جستجو، فیلتر، صفحه‌بندی (FR-07 تا FR-09، FR-06، FR-10) */
 PM.ready(function (user) {
   var PER_PAGE = 6;
   var page = 1;
@@ -7,7 +6,6 @@ PM.ready(function (user) {
   var pager = document.getElementById("pager");
   var count = document.getElementById("count");
 
-  // گزینه‌های دسته‌بندی و سال
   f.categoryId.innerHTML = '<option value="">همه</option>' + PM.db.categories.map(function (c) {
     return '<option value="' + c.id + '">' + PM.esc(c.name) + (c.isActive ? "" : " (غیرفعال)") + "</option>";
   }).join("");
@@ -70,8 +68,8 @@ PM.ready(function (user) {
       btns += ' <a class="btn btn-sm btn-outline-secondary" href="article-form.html?id=' + a.id + '">ویرایش</a>' +
         ' <button class="btn btn-sm btn-outline-danger" data-act="del" data-id="' + a.id + '">حذف</button>';
     }
-    return '<div class="col-12 col-lg-6"><div class="card card-hover h-100"><div class="card-body d-flex flex-column">' +
-      '<a class="article-title h6 mb-1 ltr" href="article.html?id=' + a.id + '">' + PM.esc(a.title) + "</a>" +
+    return '<div class="col-12 col-lg-6"><div class="card h-100"><div class="card-body d-flex flex-column">' +
+      '<a class="h6 mb-1 ltr" href="article.html?id=' + a.id + '">' + PM.esc(a.title) + "</a>" +
       '<div class="text-muted small mb-2 ltr">' + PM.esc(a.authors) + " · " + PM.esc(a.year) + "</div>" +
       '<div class="d-flex flex-wrap gap-1 mb-3"><span class="badge text-bg-light border">' + PM.esc(cat ? cat.name : "—") + "</span>" +
       (cat && !cat.isActive ? '<span class="badge text-bg-warning">دسته غیرفعال</span>' : "") + badge + st + "</div>" +

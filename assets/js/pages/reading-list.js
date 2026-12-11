@@ -1,4 +1,3 @@
-/* فهرست مطالعه (FR-10، FR-11، FR-12) — انتقال‌های مجاز BR-29 */
 PM.ready(function (user) {
   var board = document.getElementById("board");
   var sel = document.getElementById("addSelect");
@@ -26,10 +25,10 @@ PM.ready(function (user) {
         (item.status === "DONE" ? "مطالعه‌ی دوباره" : LABELS[to]) + "</button>";
     }).join(" ");
     if (item.status === "QUEUED") {
-      btns += ' <button class="btn btn-sm btn-outline-secondary" disabled title="انتقال مستقیم از صف به تمام‌شده مجاز نیست (BR-29)">تمام‌شده</button>';
+      btns += ' <button class="btn btn-sm btn-outline-secondary" disabled title="انتقال مستقیم از صف به تمام‌شده مجاز نیست">تمام‌شده</button>';
     }
-    return '<div class="card mb-2 card-hover"><div class="card-body p-2">' +
-      '<a class="article-title small d-block ltr mb-1" href="article.html?id=' + a.id + '">' + PM.esc(a.title) + "</a>" +
+    return '<div class="card mb-2"><div class="card-body p-2">' +
+      '<a class="small d-block ltr mb-1" href="article.html?id=' + a.id + '">' + PM.esc(a.title) + "</a>" +
       '<div class="mb-2"><span class="badge ' + (level === "OWNER" ? "text-bg-primary" : "text-bg-info") + '">' + (level === "OWNER" ? "مال من" : "اشتراکی") + "</span></div>" +
       '<div class="text-muted small mb-2">افزوده‌شده: ' + PM.fmtDate(item.addedAt) +
       (item.startedAt ? "<br>شروع: " + PM.fmtDate(item.startedAt) : "") + (item.finishedAt ? "<br>پایان: " + PM.fmtDate(item.finishedAt) : "") + "</div>" +
@@ -46,7 +45,7 @@ PM.ready(function (user) {
     });
     board.innerHTML = COLS.map(function (c) {
       var list = items.filter(function (r) { return r.status === c[0]; });
-      return '<div class="col-12 col-md-4"><div class="kanban-col"><h2 class="d-flex justify-content-between">' + c[1] +
+      return '<div class="col-12 col-md-4"><div class="border rounded bg-light p-2"><h2 class="d-flex justify-content-between">' + c[1] +
         ' <span class="badge ' + PM.STATUS[c[0]].cls + '">' + PM.num(list.length) + "</span></h2>" +
         (list.length ? list.map(card).join("") : '<p class="text-muted small mb-0">موردی نیست.</p>') + "</div></div>";
     }).join("");

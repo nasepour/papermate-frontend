@@ -1,52 +1,24 @@
-/* ثبت و ویرایش مقاله (FR-03، FR-04، FR-05) — قوانین BR-06 تا BR-09 و BR-11 */
 PM.ready(function (user) {
   var id = PM.qs("id");
   var article = id ? PM.byId("articles", id) : null;
   var f = document.getElementById("articleForm");
 
   if (id && (!article || article.ownerId !== user.id)) {
-    PM.denied("این مقاله وجود ندارد یا شما صاحب آن نیستید؛ فقط صاحب مقاله می‌تواند آن را ویرایش کند (BR-09).", user);
+    PM.denied("این مقاله وجود ندارد یا شما صاحب آن نیستید؛ فقط صاحب مقاله می‌تواند آن را ویرایش کند.", user);
     return;
   }
 
   document.getElementById("formTitle").textContent = article ? "ویرایش مقاله" : "ثبت مقاله‌ی جدید";
   document.title = (article ? "ویرایش مقاله" : "مقاله‌ی جدید") + " — مقاله‌یار";
 
-  // فقط دسته‌بندی‌های فعال قابل انتخاب‌اند؛ دسته‌ی فعلی مقاله (حتی غیرفعال) می‌ماند (BR-11)
   f.categoryId.innerHTML = '<option value="">انتخاب کنید…</option>' + PM.db.categories.filter(function (c) {
     return c.isActive || (article && article.categoryId === c.id);
   }).map(function (c) {
     return '<option value="' + c.id + '">' + PM.esc(c.name) + (c.isActive ? "" : " (غیرفعال)") + "</option>";
   }).join("");
 
-  var removeFile = false;
   var curBox = document.getElementById("currentFile");
-  function showCurrent() {
-    if (article && article.filePath && !removeFile) {
-      curBox.innerHTML = 'فایل فعلی: <span class="ltr d-inline-block">' + PM.esc(article.filePath.split("/").pop()) + "</span> " +
-        '<button type="button" class="btn btn-sm btn-outline-danger" id="btnRmFile">حذف فایل</button>';
-      document.getElementById("btnRmFile").addEventListener("click", function () { removeFile = true; showCurrent(); });
-    } else {
-      curBox.textContent = removeFile ? "فایل فعلی هنگام ذخیره حذف می‌شود." : "";
-    }
-  }
-
-  if (article) {
-    f.title.value = article.title;
-    f.authors.value = article.authors;
-    f.year.value = article.year;
-    f.doi.value = article.doi || "";
-    f.categoryId.value = article.categoryId;
-    f.abstract.value = article.abstract || "";
-    f.keywords.value = article.keywords || "";
-    f.url.value = article.url || "";
-  }
-  showCurrent();
-
-  var counter = document.getElementById("abstractCount");
-  function count() { counter.textContent = PM.num(f.abstract.value.length) + " / " + PM.num(5000); }
-  f.abstract.addEventListener("input", count);
-  count();
+  if (article && article.filePath) curBox.textContent = "فایل فعلی: " + article.filePath.split("/").pop();
 
   f.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -75,7 +47,6 @@ PM.ready(function (user) {
       else if (file.size > 10 * 1024 * 1024) bad(f.file, "حجم فایل مقاله حداکثر ۱۰ مگابایت است.");
     }
 
-    // جلوگیری از مقاله‌ی تکراری برای یک صاحب (BR-07)
     if (ok) {
       var dup = PM.db.articles.some(function (a) {
         if (a.ownerId !== user.id || (article && a.id === article.id)) return false;
@@ -101,10 +72,10 @@ PM.ready(function (user) {
     rec.url = url || null;
     rec.updatedAt = now;
     if (file) rec.filePath = "uploads/articles/" + file.name;
-    else if (removeFile || !article) rec.filePath = removeFile ? null : (rec.filePath || null);
+    else if (!article) rec.filePath = null;
     if (!article) PM.db.articles.push(rec);
     PM.save();
-    PM.toast(article ? "تغییرات مقاله ذخیره شد." : "مقاله با موفقیت ثبت شد.");
+    PM.toast(article ? "مقاله ویرایش شد." : "مقاله ثبت شد.");
     setTimeout(function () { location.href = "article.html?id=" + rec.id; }, 900);
   });
 });

@@ -1,4 +1,3 @@
-/* نظارت بر نظرها (FR-27) — ادمین عنوان مقاله را نمی‌بیند، فقط شناسه و دسته‌بندی */
 PM.ready(function () {
   var PER = 6, page = 1;
   var f = document.getElementById("cmFilter");
@@ -32,7 +31,7 @@ PM.ready(function () {
       var u = PM.byId("users", c.authorId);
       return '<div class="card mb-2"><div class="card-body"><div class="d-flex flex-wrap justify-content-between gap-2 mb-1">' +
         '<div class="small text-muted">مقاله‌ی شماره‌ی ' + PM.num(c.articleId) + " · " + PM.esc(cat ? cat.name : "—") + " · نویسنده: <strong>" + PM.esc(u ? u.username : "؟") + "</strong> · " + PM.fmtDate(c.createdAt) +
-        (c.isEdited ? ' <span class="badge text-bg-light border">ویرایش‌شده</span>' : "") + (c.rating ? ' <span class="stars">' + PM.stars(c.rating) + "</span>" : "") + "</div>" +
+        (c.isEdited ? ' <span class="badge text-bg-light border">ویرایش‌شده</span>' : "") + (c.rating ? ' <span class="text-warning">' + PM.stars(c.rating) + "</span>" : "") + "</div>" +
         '<button class="btn btn-sm btn-outline-danger" data-id="' + c.id + '">حذف نظر</button></div><div class="pre-wrap">' + PM.esc(c.content) + "</div></div></div>";
     }).join("") : '<div class="alert alert-info">نظری با این شرایط پیدا نشد.</div>';
     PM.renderPager(pager, info, function (p) { page = p; render(); });

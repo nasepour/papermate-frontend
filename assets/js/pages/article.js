@@ -1,12 +1,8 @@
-/*
-  جزئیات مقاله با زبانه‌ها: مشخصات، خلاصه، یادداشت‌ها، نظرها، (صاحب) اشتراک و پیشرفت مطالعه
-  FR-07, FR-10..FR-15, FR-16, FR-17, FR-19..FR-24
-*/
 PM.ready(function (user) {
   var article = PM.byId("articles", PM.qs("id"));
   var level = article ? PM.accessLevel(user, article) : null;
   if (!article || !level) {
-    PM.denied("مقاله پیدا نشد یا به آن دسترسی ندارید. مقاله‌ها خصوصی‌اند و فقط از راه اشتراک دیده می‌شوند (BR-05).", user);
+    PM.denied("مقاله پیدا نشد یا به آن دسترسی ندارید.", user);
     return;
   }
   var isOwner = level === "OWNER";
@@ -24,7 +20,6 @@ PM.ready(function (user) {
     return u ? PM.esc(u.fullName) + ' <span class="text-muted small">(' + PM.esc(u.username) + ")</span>" : "کاربر حذف‌شده";
   }
 
-  /* ---------- اسکلت صفحه ---------- */
   page.innerHTML =
     '<div id="head" class="mb-3"></div>' +
     '<ul class="nav nav-tabs" id="tabs" role="tablist"></ul>' +
@@ -48,7 +43,6 @@ PM.ready(function (user) {
 
   function pane(name) { return document.getElementById("pane-" + name); }
 
-  /* ---------- سربرگ ---------- */
   function renderHead() {
     var item = PM.readingItem(user.id, article.id);
     var h = '<div class="d-flex flex-wrap justify-content-between gap-2 align-items-start">' +
@@ -79,7 +73,6 @@ PM.ready(function (user) {
     document.getElementById("head").innerHTML = h;
   }
 
-  /* ---------- زبانه‌ی مشخصات ---------- */
   function renderDetails() {
     var kws = (article.keywords || "").split(",").map(function (k) { return k.trim(); }).filter(Boolean);
     pane("details").innerHTML =
@@ -88,20 +81,17 @@ PM.ready(function (user) {
       '<dt class="col-sm-3">کلیدواژه‌ها</dt><dd class="col-sm-9">' + (kws.length ? kws.map(function (k) { return '<span class="badge text-bg-secondary me-1">' + PM.esc(k) + "</span>"; }).join("") : '<span class="text-muted">ثبت نشده</span>') + "</dd>" +
       '<dt class="col-sm-3">DOI</dt><dd class="col-sm-9 ltr">' + (article.doi ? PM.esc(article.doi) : "—") + "</dd>" +
       '<dt class="col-sm-3">لینک مقاله</dt><dd class="col-sm-9">' + (article.url ? '<a class="ltr d-inline-block" href="' + PM.esc(article.url) + '" target="_blank" rel="noopener noreferrer">' + PM.esc(article.url) + "</a>" : "—") + "</dd>" +
-      '<dt class="col-sm-3">فایل مقاله</dt><dd class="col-sm-9">' + (article.filePath
-        ? '<span class="ltr d-inline-block">' + PM.esc(article.filePath.split("/").pop()) + '</span> <button class="btn btn-sm btn-outline-primary" data-act="dlFile">دانلود</button>' : "—") + "</dd>" +
+      '<dt class="col-sm-3">فایل مقاله</dt><dd class="col-sm-9">' + (article.filePath ? '<span class="ltr d-inline-block">' + PM.esc(article.filePath.split("/").pop()) + "</span>" : "—") + "</dd>" +
       '<dt class="col-sm-3">صاحب مقاله</dt><dd class="col-sm-9">' + PM.esc(owner.fullName) + "</dd>" +
       '<dt class="col-sm-3">سطح دسترسی من</dt><dd class="col-sm-9">' + (isOwner ? "صاحب مقاله" : PM.PERM[level]) + "</dd>" +
       '<dt class="col-sm-3">تاریخ ثبت / ویرایش</dt><dd class="col-sm-9">' + PM.fmtDate(article.createdAt) + " / " + PM.fmtDate(article.updatedAt) + "</dd></dl>";
   }
 
-  /* ---------- زبانه‌ی خلاصه ---------- */
   function attachmentsHtml(sum, canEdit) {
     var list = PM.db.summaryAttachments.filter(function (a) { return a.summaryId === sum.id; });
     if (!list.length) return "";
     return '<ul class="list-unstyled mb-2">' + list.map(function (a) {
       return '<li class="small">📎 <span class="ltr d-inline-block">' + PM.esc(a.fileName) + "</span> (" + PM.fileSize(a.size) + ") " +
-        '<button class="btn btn-sm btn-link p-0" data-act="dlAtt">دانلود</button>' +
         (canEdit ? ' <button class="btn btn-sm btn-link text-danger p-0" data-act="rmAtt" data-id="' + a.id + '">حذف</button>' : "") + "</li>";
     }).join("") + "</ul>";
   }
@@ -116,11 +106,11 @@ PM.ready(function (user) {
       var os = PM.db.summaries.find(function (s) { return s.articleId === article.id && s.authorId === article.ownerId; });
       h += os ? readOnlySummary(os, "خلاصه‌ی صاحب مقاله") : '<div class="alert alert-secondary">صاحب مقاله هنوز خلاصه‌ای ننوشته است.</div>';
     }
-    h += '<div class="card mb-3"><div class="card-body"><h3 class="h6">خلاصه‌ی من' + (mine ? "" : ' <span class="text-muted small">(هنوز ننوشته‌اید)</span>') + "</h3>" +
+    h += '<div class="card mb-3"><div class="card-body"><h3 class="h6">خلاصه‌ی من' + (mine ? "" : ' <span class="text-muted small">(ننوشته‌اید)</span>') + "</h3>" +
       '<form id="sumForm" novalidate><div class="mb-2"><label class="form-label" for="sumContent">متن خلاصه</label>' +
       '<textarea class="form-control" id="sumContent" rows="6" maxlength="10000">' + PM.esc(mine ? mine.content : "") + "</textarea></div>" +
       (mine ? attachmentsHtml(mine, true) : "") +
-      '<div class="mb-2"><label class="form-label" for="sumFiles">فایل جانبی (حداکثر ۳ فایل، هر کدام تا ۵ مگابایت؛ PDF، PNG، JPG یا DOCX)</label>' +
+      '<div class="mb-2"><label class="form-label" for="sumFiles">فایل جانبی (حداکثر ۳ فایل)</label>' +
       '<input class="form-control" type="file" id="sumFiles" multiple accept=".pdf,.png,.jpg,.jpeg,.docx"></div>' +
       '<div class="d-flex gap-2"><button class="btn btn-primary" type="submit">' + (mine ? "ذخیره‌ی تغییرات" : "ذخیره‌ی خلاصه") + "</button>" +
       (mine ? '<button class="btn btn-outline-danger" type="button" data-act="delSummary">حذف خلاصه</button>' : "") + "</div></form></div></div>";
@@ -169,12 +159,10 @@ PM.ready(function (user) {
     renderSummary();
   }
 
-  /* ---------- زبانه‌ی یادداشت‌ها ---------- */
   function renderNotes() {
     var notes = PM.db.notes.filter(function (n) { return n.articleId === article.id && n.authorId === user.id; })
       .sort(function (a, b) { return b.createdAt.localeCompare(a.createdAt); });
-    var h = '<div class="alert alert-light border small">یادداشت‌ها کاملاً خصوصی‌اند؛ فقط خودتان آن‌ها را می‌بینید (BR-23).</div>' +
-      '<form id="noteForm" class="mb-3" novalidate><label class="form-label" for="noteText">یادداشت جدید</label>' +
+    var h = '<form id="noteForm" class="mb-3" novalidate><label class="form-label" for="noteText">یادداشت جدید</label>' +
       '<textarea class="form-control mb-2" id="noteText" rows="3" maxlength="2000"></textarea><button class="btn btn-primary btn-sm" type="submit">افزودن یادداشت</button></form>';
     h += notes.length ? notes.map(function (n) {
       if (editingNote === n.id) {
@@ -188,7 +176,6 @@ PM.ready(function (user) {
     pane("notes").innerHTML = h;
   }
 
-  /* ---------- زبانه‌ی نظرها (گفتگوی مشترک، BR-34) ---------- */
   function ratingSelect(sel) {
     return '<option value="">بدون امتیاز</option>' + [1, 2, 3, 4, 5].map(function (n) {
       return '<option value="' + n + '"' + (sel === n ? " selected" : "") + ">" + PM.num(n) + " ستاره</option>";
@@ -209,10 +196,10 @@ PM.ready(function (user) {
       }
       var canEdit = mine && canWrite;
       var canDel = mine || isOwner;
-      return '<div class="comment-item ' + (mine ? "mine" : "") + ' mb-3"><div class="d-flex flex-wrap justify-content-between gap-2">' +
+      return '<div class="border-end border-3 pe-2 ' + (mine ? "" : "") + ' mb-3"><div class="d-flex flex-wrap justify-content-between gap-2">' +
         "<div><strong>" + userName(c.authorId) + '</strong> <span class="text-muted small">' + PM.fmtDate(c.createdAt) + "</span>" +
         (c.isEdited ? ' <span class="badge text-bg-light border">ویرایش‌شده</span>' : "") +
-        (c.rating ? ' <span class="stars" title="امتیاز ' + c.rating + ' از ۵">' + PM.stars(c.rating) + "</span>" : "") +
+        (c.rating ? ' <span class="text-warning">' + PM.stars(c.rating) + "</span>" : "") +
         (c.sectionRef ? ' <span class="badge text-bg-info">' + PM.esc(c.sectionRef) + "</span>" : "") + "</div><div>" +
         (canEdit ? '<button class="btn btn-sm btn-outline-secondary" data-act="cmEdit" data-id="' + c.id + '">ویرایش</button> ' : "") +
         (canDel ? '<button class="btn btn-sm btn-outline-danger" data-act="cmDel" data-id="' + c.id + '">حذف</button>' : "") +
@@ -221,11 +208,11 @@ PM.ready(function (user) {
 
     h += "<hr>";
     h += canWrite
-      ? '<form id="commentForm" novalidate><h3 class="h6">ثبت نظر</h3><textarea class="form-control mb-2" name="content" rows="3" maxlength="2000" placeholder="نظر شما (۱ تا ۲۰۰۰ نویسه)"></textarea>' +
+      ? '<form id="commentForm" novalidate><h3 class="h6">ثبت نظر</h3><textarea class="form-control mb-2" name="content" rows="3" maxlength="2000" placeholder="نظر شما"></textarea>' +
         '<div class="row g-2 mb-2"><div class="col-sm-4"><select class="form-select" name="rating" aria-label="امتیاز">' + ratingSelect(null) + "</select></div>" +
-        '<div class="col-sm-8"><input class="form-control" name="sectionRef" maxlength="100" placeholder="ارتباط با بخش یا صفحه، مثلاً «صفحه‌ی ۷» (اختیاری)"></div></div>' +
+        '<div class="col-sm-8"><input class="form-control" name="sectionRef" maxlength="100" placeholder="بخش یا صفحه (اختیاری)"></div></div>' +
         '<button class="btn btn-primary" type="submit">ثبت نظر</button></form>'
-      : '<div class="alert alert-secondary mb-0">سطح دسترسی شما «مشاهده» است؛ فقط می‌توانید نظرها را بخوانید و نظرهای قبلی خودتان را حذف کنید (BR-19).</div>';
+      : '<div class="alert alert-secondary mb-0">سطح دسترسی شما «مشاهده» است و نمی‌توانید نظر بدهید.</div>';
     pane("comments").innerHTML = h;
   }
 
@@ -245,7 +232,6 @@ PM.ready(function (user) {
     return ok ? { content: content, rating: rating, sectionRef: sec.value.trim() || null } : null;
   }
 
-  /* ---------- زبانه‌ی اشتراک‌گذاری (فقط صاحب) ---------- */
   function renderShare() {
     var shares = PM.db.shares.filter(function (s) { return s.articleId === article.id; });
     var h = '<form id="shareForm" class="row g-2 mb-3" novalidate><div class="col-md-5"><label class="form-label" for="shId">نام کاربری یا ایمیل گیرنده</label>' +
@@ -262,7 +248,6 @@ PM.ready(function (user) {
     pane("share").innerHTML = h;
   }
 
-  /* ---------- زبانه‌ی پیشرفت مطالعه (فقط صاحب، BR-17) ---------- */
   function renderProgress() {
     var shares = PM.db.shares.filter(function (s) { return s.articleId === article.id; });
     var h = shares.length ? '<div class="table-responsive"><table class="table align-middle"><thead><tr><th>گیرنده</th><th>وضعیت مطالعه</th><th>شروع</th><th>پایان</th></tr></thead><tbody>' +
@@ -271,7 +256,7 @@ PM.ready(function (user) {
         return "<tr><td>" + userName(s.recipientId) + "</td><td>" + (it ? '<span class="badge ' + PM.STATUS[it.status].cls + '">' + PM.STATUS[it.status].label + "</span>" : '<span class="text-muted small">هنوز به فهرست خود اضافه نکرده</span>') +
           "</td><td>" + (it ? PM.fmtDate(it.startedAt) : "—") + "</td><td>" + (it ? PM.fmtDate(it.finishedAt) : "—") + "</td></tr>";
       }).join("") + "</tbody></table></div>" : '<p class="text-muted">مقاله با کسی به اشتراک گذاشته نشده است.</p>';
-    pane("progress").innerHTML = '<p class="small text-muted">فقط وضعیت گیرندگانی که مقاله را به فهرست خود افزوده‌اند نمایش داده می‌شود؛ گیرندگان وضعیت یکدیگر را نمی‌بینند.</p>' + h;
+    pane("progress").innerHTML = h;
   }
 
   function renderAll() {
@@ -279,7 +264,6 @@ PM.ready(function (user) {
     if (isOwner) { renderShare(); renderProgress(); }
   }
 
-  /* ---------- رویدادها ---------- */
   page.addEventListener("click", function (e) {
     var b = e.target.closest("[data-act]");
     if (!b) return;
@@ -307,7 +291,6 @@ PM.ready(function (user) {
         PM.removeShare(sh); PM.toast("اشتراک را ترک کردید."); setTimeout(function () { location.href = "shared.html"; }, 700);
       });
     }
-    else if (act === "dlFile" || act === "dlAtt") PM.toast("در این فاز فقط رابط کاربری ساخته می‌شود؛ دانلود واقعی فایل در فاز بک‌اند انجام می‌شود.", "info");
     else if (act === "delSummary") {
       var mine = PM.db.summaries.find(function (s) { return s.articleId === article.id && s.authorId === user.id; });
       var hasAtt = PM.db.summaryAttachments.some(function (a) { return a.summaryId === mine.id; });
@@ -380,7 +363,7 @@ PM.ready(function (user) {
       if (!PM.canComment(level)) { PM.toast("سطح دسترسی شما اجازه‌ی ثبت نظر نمی‌دهد.", "error"); return; }
       var d = readCommentForm(form);
       if (!d) return;
-      if (ratedConflict(d.rating, 0)) { PM.setErr(form.elements.rating, "شما قبلاً روی این مقاله امتیاز داده‌اید؛ برای تغییر امتیاز همان نظر را ویرایش کنید (BR-25)."); return; }
+      if (ratedConflict(d.rating, 0)) { PM.setErr(form.elements.rating, "شما قبلاً روی این مقاله امتیاز داده‌اید؛ برای تغییر امتیاز همان نظر را ویرایش کنید."); return; }
       PM.db.comments.push({ id: PM.nextId("comments"), articleId: article.id, authorId: user.id, content: d.content, rating: d.rating,
         sectionRef: d.sectionRef, isEdited: false, createdAt: PM.now(), updatedAt: PM.now() });
       PM.save(); PM.toast("نظر ثبت شد."); renderComments();
@@ -390,7 +373,7 @@ PM.ready(function (user) {
       if (!PM.canComment(level) || c.authorId !== user.id) { PM.toast("ویرایش این نظر مجاز نیست.", "error"); return; }
       var d2 = readCommentForm(form);
       if (!d2) return;
-      if (ratedConflict(d2.rating, c.id)) { PM.setErr(form.elements.rating, "شما قبلاً با نظر دیگری امتیاز داده‌اید (BR-25)."); return; }
+      if (ratedConflict(d2.rating, c.id)) { PM.setErr(form.elements.rating, "شما قبلاً با نظر دیگری امتیاز داده‌اید."); return; }
       c.content = d2.content; c.rating = d2.rating; c.sectionRef = d2.sectionRef; c.isEdited = true; c.updatedAt = PM.now();
       PM.save(); editingComment = null; PM.toast("نظر ویرایش شد."); renderComments();
     }
@@ -401,9 +384,9 @@ PM.ready(function (user) {
       if (!idv) { PM.setErr(input, "نام کاربری یا ایمیل گیرنده را وارد کنید."); return; }
       var target = PM.db.users.find(function (u) { return u.username.toLowerCase() === idv || u.email.toLowerCase() === idv; });
       if (!target) { PM.setErr(input, "کاربری با این نام کاربری یا ایمیل ثبت‌نام نکرده است."); return; }
-      if (target.id === user.id) { PM.setErr(input, "اشتراک با خودِ صاحب مقاله ممنوع است (BR-14)."); return; }
+      if (target.id === user.id) { PM.setErr(input, "اشتراک با خودِ صاحب مقاله ممنوع است."); return; }
       if (target.role !== "USER") { PM.setErr(input, "این حساب امکان دریافت اشتراک ندارد."); return; }
-      if (!target.isActive) { PM.setErr(input, "حساب این کاربر غیرفعال است (BR-13)."); return; }
+      if (!target.isActive) { PM.setErr(input, "حساب این کاربر غیرفعال است."); return; }
       var perm = form.elements.permission.value;
       var ex = PM.db.shares.find(function (s) { return s.articleId === article.id && s.recipientId === target.id; });
       if (ex) {

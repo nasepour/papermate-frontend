@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>داشبورد گزارش‌ها — مقاله‌یار</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E📄%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../vendor/bootstrap.rtl.min.css">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -12,18 +12,11 @@
   <div id="app-header"></div>
   <main id="page" class="container py-4">
     <h1 class="h4 mb-3">داشبورد ادمین</h1>
-    <div class="row g-3 mb-3">
-      <div class="col-6 col-md-3"><div class="card stat-tile"><div class="num" id="kUsers">۰</div><div class="small text-muted">کاربر</div></div></div>
-      <div class="col-6 col-md-3"><div class="card stat-tile"><div class="num" id="kArticles">۰</div><div class="small text-muted">مقاله (فقط تعداد)</div></div></div>
-      <div class="col-6 col-md-3"><div class="card stat-tile"><div class="num" id="kShares">۰</div><div class="small text-muted">اشتراک</div></div></div>
-      <div class="col-6 col-md-3"><div class="card stat-tile"><div class="num" id="kComments">۰</div><div class="small text-muted">نظر</div></div></div>
-    </div>
-    <form id="repFilter" class="card card-body filter-bar mb-3" novalidate><div class="row g-2">
+    <form id="repFilter" class="card card-body mb-3" novalidate><div class="row g-2">
       <div class="col-md-4"><label class="form-label" for="months">بازه‌ی زمانی</label><select class="form-select" id="months" name="months"><option value="3">۳ ماه اخیر</option><option value="6">۶ ماه اخیر</option><option value="12" selected>۱۲ ماه اخیر</option><option value="0">همه‌ی زمان‌ها</option></select></div>
-      <div class="col-md-4"><label class="form-label" for="categoryId">دسته‌بندی (گزارش‌های R3 و R6)</label><select class="form-select" id="categoryId" name="categoryId"></select></div>
-      <div class="col-md-4"><label class="form-label" for="top">تعداد کاربران پرفعالیت (R4)</label><input class="form-control" id="top" name="top" type="number" min="1" max="50" value="10"></div>
+      <div class="col-md-4"><label class="form-label" for="categoryId">دسته‌بندی</label><select class="form-select" id="categoryId" name="categoryId"></select></div>
+      <div class="col-md-4"><label class="form-label" for="top">تعداد کاربران پرفعالیت</label><input class="form-control" id="top" name="top" type="number" min="1" max="50" value="10"></div>
     </div></form>
-    <div class="alert alert-light border small">گزارش‌ها فقط شناسه، دسته‌بندی و تعداد را نشان می‌دهند؛ عنوان و محتوای مقاله‌های خصوصی نمایش داده نمی‌شود.</div>
     <div class="row g-3">
       <div class="col-lg-6"><div class="card h-100"><div class="card-body"><h2 class="h6">R1 — ثبت‌نام ماهانه‌ی کاربران</h2><div class="chart-box mb-2"><canvas id="c1"></canvas></div><div id="t1"></div></div></div></div>
       <div class="col-lg-6"><div class="card h-100"><div class="card-body"><h2 class="h6">R2 — توزیع مقاله‌ها بر اساس دسته‌بندی</h2><div class="chart-box mb-2"><canvas id="c2"></canvas></div><div id="t2"></div></div></div></div>

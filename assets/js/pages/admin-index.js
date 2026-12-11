@@ -1,8 +1,3 @@
-/*
-  داشبورد ادمین: شش گزارش آماری R1 تا R6 (FR-28)
-  گزارش‌ها از داده‌ی موجود محاسبه می‌شوند (BR-33). فقط شناسه، دسته‌بندی و تعداد نمایش داده می‌شود؛
-  عنوان یا محتوای مقاله‌ها هرگز نمایش داده نمی‌شود.
-*/
 PM.ready(function () {
   var f = document.getElementById("repFilter");
   var charts = {};
@@ -13,8 +8,6 @@ PM.ready(function () {
     return '<option value="' + c.id + '">' + PM.esc(c.name) + "</option>";
   }).join("");
 
-  /* ---------- ابزارهای محاسبه ---------- */
-  // تاریخ مرجع = جدیدترین تاریخ ثبت‌شده در داده‌ها (برای ثابت‌ماندن نمودارها)
   function refDate() {
     var max = "";
     ["users", "articles", "shares", "comments", "summaries"].forEach(function (t) {
@@ -41,7 +34,6 @@ PM.ready(function () {
   function round1(x) { return Math.round(x * 10) / 10; }
   function days(a, b) { return (new Date(b) - new Date(a)) / 86400000; }
 
-  /* ---------- شش گزارش (ساختار خروجی مطابق API فاز ۱) ---------- */
   function R1(months, ref) {
     var keys = monthsList(months || 12, ref);
     var rows = keys.map(function (k) {
@@ -100,7 +92,6 @@ PM.ready(function () {
     });
   }
 
-  /* ---------- نمایش ---------- */
   function table(head, rows) {
     return '<div class="table-responsive"><table class="table table-sm table-striped mb-0"><thead><tr>' + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
       "</tr></thead><tbody>" + (rows.length ? rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("")
@@ -154,10 +145,6 @@ PM.ready(function () {
     document.getElementById("t6").innerHTML = table(["دسته‌بندی", "میانگین (روز)", "میانه (روز)", "تعداد نمونه"],
       r6.map(function (r) { return [PM.esc(r.categoryName), PM.num(r.avgDays), PM.num(r.medianDays), PM.num(r.samples)]; }));
 
-    document.getElementById("kUsers").textContent = PM.num(PM.db.users.length);
-    document.getElementById("kArticles").textContent = PM.num(PM.db.articles.length);
-    document.getElementById("kShares").textContent = PM.num(PM.db.shares.length);
-    document.getElementById("kComments").textContent = PM.num(PM.db.comments.length);
   }
 
   f.addEventListener("input", render);

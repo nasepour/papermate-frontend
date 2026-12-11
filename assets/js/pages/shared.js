@@ -1,25 +1,21 @@
-/* اشتراکی با من (FR-18، FR-19) — ترک اشتراک با تأیید (BR-18، BR-33) */
 PM.ready(function (user) {
   var PER = 6, page = 1;
   var f = document.getElementById("shFilter");
   var body = document.getElementById("shBody");
   var pager = document.getElementById("pager");
-  var note = document.getElementById("hiddenNote");
 
   function rows() {
     var q = f.q.value.trim().toLowerCase();
-    var out = [], hidden = 0;
+    var out = [];
     PM.db.shares.filter(function (s) { return s.recipientId === user.id; }).forEach(function (s) {
       var a = PM.byId("articles", s.articleId);
       var o = a ? PM.byId("users", a.ownerId) : null;
       if (!a || !o) return;
-      if (!o.isActive) { hidden++; return; }
+      if (!o.isActive) return;
       if (q && a.title.toLowerCase().indexOf(q) < 0) return;
       if (f.permission.value && s.permission !== f.permission.value) return;
       out.push({ s: s, a: a, o: o });
     });
-    note.hidden = !hidden;
-    note.textContent = PM.num(hidden) + " مقاله‌ی اشتراکی چون صاحب آن‌ها موقتاً غیرفعال است در دسترس نیست (BR-03).";
     return out.sort(function (x, y) { return y.s.createdAt.localeCompare(x.s.createdAt); });
   }
 
@@ -31,7 +27,7 @@ PM.ready(function (user) {
     } else {
       body.innerHTML = info.rows.map(function (r) {
         var it = PM.readingItem(user.id, r.a.id);
-        return '<tr><td><a class="article-title ltr d-inline-block" href="article.html?id=' + r.a.id + '">' + PM.esc(r.a.title) + "</a></td>" +
+        return '<tr><td><a class="ltr d-inline-block" href="article.html?id=' + r.a.id + '">' + PM.esc(r.a.title) + "</a></td>" +
           "<td>" + PM.esc(r.o.fullName) + '</td><td><span class="badge text-bg-info">' + PM.PERM[r.s.permission] + "</span></td>" +
           "<td>" + PM.fmtDate(r.s.createdAt) + "</td><td>" +
           (it ? '<span class="badge ' + PM.STATUS[it.status].cls + '">' + PM.STATUS[it.status].label + "</span>" : '<span class="text-muted small">در فهرست نیست</span>') +

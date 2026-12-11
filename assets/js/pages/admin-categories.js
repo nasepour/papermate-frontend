@@ -1,4 +1,3 @@
-/* مدیریت دسته‌بندی‌ها (FR-26) — BR-11 */
 PM.ready(function () {
   var body = document.getElementById("cBody");
   var form = document.getElementById("catForm");
@@ -26,7 +25,7 @@ PM.ready(function () {
         ? '<button class="btn btn-sm btn-primary" data-act="save" data-id="' + c.id + '">ذخیره</button> <button class="btn btn-sm btn-outline-secondary" data-act="cancel">انصراف</button>'
         : '<button class="btn btn-sm btn-outline-secondary" data-act="edit" data-id="' + c.id + '">ویرایش</button> ' +
           '<button class="btn btn-sm btn-outline-warning" data-act="toggle" data-id="' + c.id + '">' + (c.isActive ? "غیرفعال‌سازی" : "فعال‌سازی") + "</button> " +
-          '<button class="btn btn-sm btn-outline-danger" data-act="del" data-id="' + c.id + '" ' + (n ? 'disabled title="دسته‌بندی دارای مقاله حذف نمی‌شود؛ فقط غیرفعال کنید (BR-11)"' : "") + ">حذف</button>";
+          '<button class="btn btn-sm btn-outline-danger" data-act="del" data-id="' + c.id + '" ' + (n ? "disabled" : "") + ">حذف</button>";
       return "<tr><td>" + nameCell + '</td><td><span class="badge ' + (c.isActive ? "text-bg-success" : "text-bg-secondary") + '">' + (c.isActive ? "فعال" : "غیرفعال") +
         "</span></td><td>" + PM.num(n) + '</td><td class="text-nowrap">' + actions + "</td></tr>";
     }).join("");

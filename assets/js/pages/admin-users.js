@@ -1,4 +1,3 @@
-/* مدیریت کاربران (FR-25) — قوانین BR-03 و BR-04 */
 PM.ready(function (admin) {
   var PER = 6, page = 1;
   var f = document.getElementById("uFilter");
@@ -25,12 +24,11 @@ PM.ready(function (admin) {
       var self = u.id === admin.id;
       var lastAdmin = u.role === "ADMIN" && u.isActive && activeAdmins() <= 1;
       var blocked = u.isActive && (self || lastAdmin);
-      var title = self ? "ادمین نمی‌تواند حساب خودش را غیرفعال کند (BR-04)" : lastAdmin ? "آخرین ادمین فعال را نمی‌توان غیرفعال کرد (BR-04)" : "";
       return "<tr><td>" + PM.esc(u.fullName) + '</td><td class="ltr">' + PM.esc(u.username) + '</td><td class="ltr">' + PM.esc(u.email) + "</td>" +
         '<td><span class="badge ' + (u.role === "ADMIN" ? "text-bg-danger" : "text-bg-secondary") + '">' + (u.role === "ADMIN" ? "ادمین" : "کاربر") + "</span></td>" +
         "<td>" + PM.fmtDate(u.createdAt) + '</td><td><span class="badge ' + (u.isActive ? "text-bg-success" : "text-bg-warning") + '">' + (u.isActive ? "فعال" : "غیرفعال") + "</span></td>" +
         '<td><button class="btn btn-sm ' + (u.isActive ? "btn-outline-danger" : "btn-outline-success") + '" data-id="' + u.id + '" ' + (blocked ? "disabled" : "") +
-        ' title="' + title + '">' + (u.isActive ? "غیرفعال‌سازی" : "فعال‌سازی") + "</button></td></tr>";
+        '>' + (u.isActive ? "غیرفعال‌سازی" : "فعال‌سازی") + "</button></td></tr>";
     }).join("") : '<tr><td colspan="7" class="text-center text-muted py-4">کاربری پیدا نشد.</td></tr>';
     document.getElementById("uCount").textContent = PM.num(info.total) + " کاربر";
     PM.renderPager(pager, info, function (p) { page = p; render(); });

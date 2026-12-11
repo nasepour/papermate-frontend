@@ -1,4 +1,3 @@
-/* ثبت‌نام (FR-01، UC-01) — قوانین BR-01 و BR-02 */
 PM.ready(function () {
   var f = document.getElementById("regForm");
   f.addEventListener("submit", function (e) {
