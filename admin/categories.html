@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مدیریت دسته‌بندی‌ها — مقاله‌یار</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E📄%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../vendor/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../" data-access="admin" data-title="مدیریت دسته‌بندی‌ها" data-parent="admin/index.html|داشبورد">
+  <div id="app-header"></div>
+  <main id="page" class="container py-4">
+    <h1 class="h4 mb-3">مدیریت دسته‌بندی‌ها</h1>
+    <form id="catForm" class="card card-body mb-3" novalidate><div class="row g-2 align-items-end">
+      <div class="col-sm-8"><label class="form-label" for="name">دسته‌بندی جدید</label><input class="form-control" id="name" name="name" maxlength="60" placeholder="نام دسته‌بندی"></div>
+      <div class="col-sm-4"><button class="btn btn-primary w-100" type="submit">افزودن</button></div>
+    </div></form>
+    <div class="card"><div class="table-responsive"><table class="table mb-0 align-middle">
+      <thead><tr><th>نام</th><th>وضعیت</th><th>تعداد مقاله</th><th></th></tr></thead><tbody id="cBody"></tbody></table></div></div>
+    <p class="small text-muted mt-2">دسته‌بندی دارای مقاله حذف نمی‌شود و فقط غیرفعال می‌شود؛ دسته‌ی غیرفعال برای مقاله‌ی جدید قابل انتخاب نیست.</p>
+  </main>
+  <div id="app-footer"></div>
+  <script src="../vendor/bootstrap.bundle.min.js"></script>
+
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/pages/admin-categories.js"></script>
+</body>
+</html>
