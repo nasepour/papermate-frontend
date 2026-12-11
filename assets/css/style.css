@@ -1,0 +1,60 @@
+/* استایل مشترک مقاله‌یار — روی Bootstrap 5 RTL */
+:root {
+  --bs-primary: #3b5bdb;
+  --bs-primary-rgb: 59, 91, 219;
+  --bs-link-color: #3b5bdb;
+  --bs-link-hover-color: #2a43b0;
+  --pm-bg: #f5f7fb;
+  --pm-ink: #1f2a44;
+}
+body {
+  font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+  background: var(--pm-bg);
+  color: var(--pm-ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1 0 auto; }
+.btn-primary {
+  --bs-btn-bg: #3b5bdb; --bs-btn-border-color: #3b5bdb;
+  --bs-btn-hover-bg: #2f4ac0; --bs-btn-hover-border-color: #2f4ac0;
+  --bs-btn-active-bg: #2a43b0; --bs-btn-active-border-color: #2a43b0;
+}
+.btn-outline-primary {
+  --bs-btn-color: #3b5bdb; --bs-btn-border-color: #3b5bdb;
+  --bs-btn-hover-bg: #3b5bdb; --bs-btn-hover-border-color: #3b5bdb;
+  --bs-btn-active-bg: #3b5bdb; --bs-btn-active-border-color: #3b5bdb;
+}
+.navbar-pm { background: #1f2a44; }
+.navbar-pm .navbar-brand { font-weight: 700; letter-spacing: 0; }
+.navbar-pm .nav-link { color: #cfd6ea; }
+.navbar-pm .nav-link:hover, .navbar-pm .nav-link.active { color: #fff; }
+.navbar-pm .nav-link.active { border-bottom: 2px solid #ffd43b; }
+.status-bar { background: #fff; border-bottom: 1px solid #e3e8f2; font-size: .9rem; }
+.card { border: 1px solid #e3e8f2; border-radius: .75rem; box-shadow: 0 1px 2px rgba(31, 42, 68, .04); }
+.card-hover:hover { box-shadow: 0 4px 14px rgba(31, 42, 68, .1); }
+.hero { background: linear-gradient(135deg, #1f2a44, #3b5bdb); color: #fff; border-radius: 1rem; }
+.stat-tile { text-align: center; padding: 1rem; }
+.stat-tile .num { font-size: 1.8rem; font-weight: 700; color: var(--bs-primary); }
+.article-title { font-weight: 600; color: var(--pm-ink); text-decoration: none; }
+.article-title:hover { color: var(--bs-primary); }
+.ltr { direction: ltr; unicode-bidi: plaintext; text-align: left; }
+.pre-wrap { white-space: pre-wrap; word-break: break-word; }
+.stars { color: #f59f00; letter-spacing: 2px; white-space: nowrap; }
+.kanban-col { background: #eef1f8; border-radius: .75rem; padding: .75rem; min-height: 120px; }
+.kanban-col h2 { font-size: 1rem; }
+.nav-tabs .nav-link { color: #4b587c; }
+.nav-tabs .nav-link.active { color: var(--bs-primary); font-weight: 600; }
+.comment-item { border-right: 3px solid #dbe2f5; padding-right: .75rem; }
+.comment-item.mine { border-right-color: var(--bs-primary); }
+.chart-box { position: relative; height: 260px; }
+.table > :not(caption) > * > * { vertical-align: middle; }
+.filter-bar .form-label { font-size: .8rem; margin-bottom: .15rem; color: #5b6784; }
+footer.site-footer { background: #1f2a44; color: #b8c1dc; font-size: .85rem; }
+footer.site-footer a { color: #dbe2f5; }
+.toast-container { z-index: 1100; }
+@media (max-width: 575.98px) {
+  .stat-tile .num { font-size: 1.4rem; }
+  .btn-group-stack { display: flex; flex-direction: column; gap: .35rem; }
+}
