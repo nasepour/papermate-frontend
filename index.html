@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>خانه — مقاله‌یار</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E📄%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-access="any">
+  <div id="app-header"></div>
+  <main id="page" class="container py-4">
+    <section class="hero p-4 p-md-5 mb-4">
+      <h1 class="display-6 fw-bold">مقاله‌یار</h1>
+      <p class="lead mb-4">مقاله‌هایتان را در یک جا نگه دارید، خلاصه و یادداشت بنویسید، پیشرفت مطالعه را دنبال کنید و با همکاران به اشتراک بگذارید.</p>
+      <div id="heroActions"></div>
+    </section>
+
+    <section class="mb-4" hidden>
+      <h2 class="h5 mb-3">وضعیت من</h2>
+      <div class="row g-3" id="userStats"></div>
+    </section>
+
+    <section class="card mb-4" id="demoBox" hidden>
+      <div class="card-body">
+        <h2 class="h6">حساب‌های نمایشی</h2>
+        <p class="small text-muted mb-2">در این فاز سرور وجود ندارد و ورود با داده‌ی JSON نمایشی انجام می‌شود. برای ورود سریع از صفحه‌ی ورود استفاده کنید.</p>
+        <ul class="small mb-0">
+          <li>کاربر: <code class="ltr d-inline-block">sara</code> / <code class="ltr d-inline-block">Test@1234</code> (کاربران دیگر: ali، maryam، reza، hamid)</li>
+          <li>ادمین: <code class="ltr d-inline-block">admin</code> / <code class="ltr d-inline-block">Admin@1234</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="row g-3">
+      <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h6">کتابخانه‌ی شخصی</h2><p class="small text-muted mb-0">ثبت مقاله با مشخصات، فایل PDF یا لینک؛ جستجو و فیلتر بر اساس دسته‌بندی، وضعیت مطالعه و سال.</p></div></div></div>
+      <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h6">خلاصه، یادداشت و نظر</h2><p class="small text-muted mb-0">خلاصه با فایل جانبی، یادداشت کاملاً خصوصی و گفتگوی مشترک همراه با امتیاز ۱ تا ۵.</p></div></div></div>
+      <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h6">اشتراک‌گذاری و مطالعه‌ی مشترک</h2><p class="small text-muted mb-0">اشتراک مقاله با سطح «مشاهده» یا «مشاهده و نظر» و پیگیری پیشرفت مطالعه‌ی گیرندگان.</p></div></div></div>
+    </section>
+  </main>
+  <div id="app-footer"></div>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/index.js"></script>
+</body>
+</html>

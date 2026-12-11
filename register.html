@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ثبت‌نام — مقاله‌یار</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E📄%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-access="guest" data-title="ثبت‌نام" data-parent="login.html|ورود">
+  <div id="app-header"></div>
+  <main id="page" class="container py-4">
+    <div class="row justify-content-center"><div class="col-md-7 col-lg-5">
+      <div class="card"><div class="card-body p-4">
+        <h1 class="h4 mb-3">ثبت‌نام</h1>
+        <form id="regForm" novalidate>
+          <div class="mb-3"><label class="form-label" for="fullName">نام و نام خانوادگی</label><input class="form-control" id="fullName" name="fullName" autocomplete="name"></div>
+          <div class="mb-3"><label class="form-label" for="username">نام کاربری</label><input class="form-control ltr" id="username" name="username" autocomplete="username"><div class="form-text">۳ تا ۳۰ نویسه: حرف انگلیسی، عدد و _</div></div>
+          <div class="mb-3"><label class="form-label" for="email">ایمیل</label><input class="form-control ltr" id="email" name="email" type="email" autocomplete="email"></div>
+          <div class="mb-3"><label class="form-label" for="password">رمز عبور</label><input class="form-control ltr" id="password" name="password" type="password" autocomplete="new-password"><div class="form-text">حداقل ۸ نویسه و شامل حرف و عدد</div></div>
+          <div class="mb-3"><label class="form-label" for="password2">تکرار رمز عبور</label><input class="form-control ltr" id="password2" name="password2" type="password" autocomplete="new-password"></div>
+          <button class="btn btn-primary w-100" type="submit">ایجاد حساب</button>
+        </form>
+        <p class="small text-center mt-3 mb-0">حساب دارید؟ <a href="login.html">وارد شوید</a></p>
+      </div></div>
+    </div></div>
+  </main>
+  <div id="app-footer"></div>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/register.js"></script>
+</body>
+</html>
