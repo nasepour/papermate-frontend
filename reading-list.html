@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فهرست مطالعه — مقاله‌یار</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E📄%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-root="" data-access="user" data-title="فهرست مطالعه">
+  <div id="app-header"></div>
+  <main id="page" class="container py-4">
+    <h1 class="h4 mb-3">فهرست مطالعه</h1>
+    <div class="card card-body mb-3"><div class="row g-2 align-items-end">
+      <div class="col-lg-7"><form id="addForm" class="row g-2" novalidate>
+        <div class="col-8"><label class="form-label small" for="addSelect">افزودن مقاله به فهرست</label><select class="form-select" id="addSelect"></select></div>
+        <div class="col-4 d-flex align-items-end"><button class="btn btn-primary w-100" id="btnAdd" type="submit">افزودن</button></div>
+      </form></div>
+      <div class="col-lg-5"><label class="form-label small" for="rlSearch">جستجو در فهرست</label><input class="form-control" id="rlSearch" type="search" placeholder="عنوان مقاله…"></div>
+    </div></div>
+    <p class="small text-muted">انتقال‌های مجاز: صف ← در حال مطالعه ← تمام‌شده؛ در حال مطالعه ← صف؛ تمام‌شده ← در حال مطالعه (مطالعه‌ی دوباره). انتقال مستقیم از صف به تمام‌شده مجاز نیست.</p>
+    <div class="row g-3" id="board"></div>
+  </main>
+  <div id="app-footer"></div>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/reading-list.js"></script>
+</body>
+</html>
